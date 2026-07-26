@@ -56,12 +56,12 @@ function run(cmd: string): Promise<string> {
 }
 
 // "controller" alone is unsafe: it matches audio/USB-host/NAND controllers
-const NAME_PATTERN = /xbox|game\s?controller|gamepad|dualsense|dualshock/i
+const NAME_PATTERN = /xbox|game\s?controller|gamepad|dualsense|dualshock|xinput/i
 
 async function detectController(): Promise<boolean> {
   if (process.platform === 'win32') {
     const out = await run(
-      'powershell -NoProfile -Command "Get-PnpDevice -PresentOnly | Where-Object { $_.Status -eq \'OK\' } | Select-Object -ExpandProperty FriendlyName"'
+      'powershell -NoProfile -Command "Get-PnpDevice -PresentOnly -Status OK | Select-Object -ExpandProperty FriendlyName"'
     )
     return NAME_PATTERN.test(out)
   }
