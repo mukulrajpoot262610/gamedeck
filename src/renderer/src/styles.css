@@ -1,0 +1,287 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: #0b0f14;
+  color: #e8edf5;
+  font-family: 'Segoe UI', -apple-system, system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.screen {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- backdrop -------------------------------------------------------- */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05);
+  opacity: 0.55;
+  animation: backdrop-in 400ms ease;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+.backdrop .tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 14, 0.55) 0%,
+    rgba(6, 9, 14, 0.35) 40%,
+    rgba(6, 9, 14, 0.92) 100%
+  );
+}
+
+/* --- chrome ---------------------------------------------------------- */
+
+.topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.brand span {
+  margin-left: 14px;
+  font-size: 14px;
+  font-weight: 400;
+  opacity: 0.55;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.pad-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.pad-dot.on {
+  background: #6fdc6f;
+  box-shadow: 0 0 8px rgba(111, 220, 111, 0.8);
+}
+
+.clock {
+  margin-left: 18px;
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.hints {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  padding: 20px 48px 28px;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 8px;
+  font-style: normal;
+}
+
+.btn.a {
+  border-color: #8bd48b;
+  color: #8bd48b;
+}
+
+.dim {
+  opacity: 0.55;
+}
+
+/* --- game row -------------------------------------------------------- */
+
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+  min-height: 0;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+  padding: 28px 48px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.tile {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  background: #151b24;
+  cursor: pointer;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    outline-color 0.18s ease;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tile.selected {
+  transform: scale(1.16);
+  outline-color: #fff;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.add-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.06);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+.add-tile.selected {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.tile-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* --- selected game info ---------------------------------------------- */
+
+.info {
+  padding: 0 48px;
+  min-height: 150px;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  margin-bottom: 12px;
+}
+
+.info h1 {
+  font-size: 42px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+.meta {
+  font-size: 17px;
+  opacity: 0.75;
+}
+
+.meta code {
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* --- empty state ------------------------------------------------------ */
+
+.empty {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  padding: 0 60px;
+}
+
+.empty code {
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
